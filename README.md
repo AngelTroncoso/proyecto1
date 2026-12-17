@@ -38,14 +38,14 @@ E  →  Execute    Predictor interactivo, análisis de sensibilidad y recomendac
 
 ## 🚀 Stack tecnológico
 
-<div align="center">
+<div>
 
-| Capa | Tecnología |
-|------|-----------|
-| 🖥️ **Frontend** | Streamlit 1.63 · Altair 6.3 |
-| 🤖 **Modelos** | Random Forest · XGBoost |
-| 🔢 **Datos** | Pandas 3.0 · NumPy 2.5 |
-| ☁️ **Despliegue** | Streamlit Cloud |
+| Capa               |     Tecnología              |
+|--------------------|-----------------------------|
+| 🖥️ **Frontend**   | Streamlit 1.63 · Altair 6.3 |
+| 🤖 **Modelos**    | Random Forest · XGBoost     |
+| 🔢 **Datos**      | Pandas 3.0 · NumPy 2.5      |
+| ☁️ **Despliegue** | Streamlit Cloud             |
 
 </div>
 
@@ -53,12 +53,12 @@ E  →  Execute    Predictor interactivo, análisis de sensibilidad y recomendac
 
 ## 📊 Resultados del modelo
 
-<div align="center">
+<div>
 
-| Modelo | Accuracy | Precision | Recall | F1-score | ROC-AUC |
-|--------|----------|-----------|--------|----------|---------|
-| 🌲 **Random Forest** | 0.8178 | 0.8156 | 0.8614 | 0.8379 | 0.9027 |
-| ⚡ **XGBoost** | 0.9532 | 0.9467 | 0.9682 | **0.9573** | **0.9891** |
+| Modelo                 | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+|------------------------|----------|-----------|--------|----------|---------|
+| 🌲 **Random Forest**   | 0.8178  |  0.8156   | 0.8614 | 0.8379    | 0.9027 |
+| ⚡ **XGBoost**         | 0.9532  |  0.9467   | 0.9682 | **0.9573**| **0.9891** |
 
 > 🏆 **XGBoost** es el modelo seleccionado con F1-score de **0.9573**
 
@@ -114,10 +114,10 @@ streamlit run streamlit_app.py
 
 ## 🔍 Features del modelo
 
-<div align="center">
+<div >
 
-| Categoría | Features |
-|-----------|---------|
+| Categoría     | Features |
+|---------------|---------|
 | 🚗 **Viaje** | `trip_distance`, `fare_amount`, `total_amount`, `trip_duration` |
 | 🕐 **Tiempo** | `pickup_hour`, `pickup_weekday`, `pickup_month`, `rush_hour` |
 | 📍 **Geografía** | `PULocationID`, `DOLocationID`, `RatecodeID` |
@@ -138,11 +138,11 @@ streamlit run streamlit_app.py
 
 ## 👥 Stakeholders
 
-| Persona | Rol |
-|---------|-----|
-| **Juliana** | Jefa de Finanzas y Administración — NYC TLC |
-| **Titus** | Director de Operaciones — NYC TLC |
-| **Equipo Automatidata** | Desarrollo y análisis de datos |
+| Persona         |                  Rol                         |
+|-----------------|----------------------------------------------|
+| **Juliana**     | Jefa de Finanzas y Administración — NYC TLC  |
+| **Titus**       | Director de Operaciones — NYC TLC            |
+| **Equipo Automatidata** | Desarrollo y análisis de datos       |
 
 ---
 
@@ -152,7 +152,7 @@ Distribuido bajo licencia **MIT**. Consulta el archivo `LICENSE` para más detal
 
 ---
 
-<div align="center">
+<div>
 
 **Desarrollado con ❤️ por [Angel Troncoso](https://github.com/AngelTroncoso)**
 
