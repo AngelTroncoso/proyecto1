@@ -144,25 +144,45 @@ for pred_col, name, pred, prob, color in [
             st.markdown(f"### {verdict}")
             st.progress(float(prob), text=f"Probabilidad de propina generosa: **{prob:.1%}**")
 
-            # Mini gauge con Altair
-            gauge_df = pd.DataFrame({"value": [prob, 1 - prob], "label": ["Generoso", "Resto"]})
-            gauge = (
-                alt.Chart(gauge_df)
-                .mark_arc(innerRadius=35, startAngle=-1.5708, endAngle=1.5708)
+            # Barra de probabilidad horizontal con Altair
+            bar_df = pd.DataFrame({
+                "categoria": ["Generoso", "No generoso"],
+                "valor":     [prob, 1 - prob],
+            })
+            bar_chart = (
+                alt.Chart(bar_df)
+                .mark_bar(cornerRadiusEnd=6)
                 .encode(
-                    alt.Theta("value:Q", stack=True),
+                    alt.X("valor:Q", title="Probabilidad", scale=alt.Scale(domain=[0, 1]),
+                          axis=alt.Axis(format="%")),
+                    alt.Y("categoria:N", title="", sort="-x"),
                     alt.Color(
-                        "label:N",
+                        "categoria:N",
                         scale=alt.Scale(
-                            domain=["Generoso", "Resto"],
-                            range=[color, "#E8E8E8"],
+                            domain=["Generoso", "No generoso"],
+                            range=[color, "#E0E0E0"],
                         ),
                         legend=None,
                     ),
+                    alt.Text("valor:Q"),
+                    tooltip=[
+                        alt.Tooltip("categoria:N", title="Clase"),
+                        alt.Tooltip("valor:Q", title="Probabilidad", format=".1%"),
+                    ],
                 )
-                .properties(height=140)
+                .properties(height=110)
             )
-            st.altair_chart(gauge, use_container_width=True)
+            text_layer = (
+                alt.Chart(bar_df)
+                .mark_text(align="left", dx=4, fontSize=13, fontWeight="bold")
+                .encode(
+                    alt.X("valor:Q"),
+                    alt.Y("categoria:N", sort="-x"),
+                    alt.Text("valor:Q", format=".1%"),
+                    color=alt.value("#333333"),
+                )
+            )
+            st.altair_chart(bar_chart + text_layer, use_container_width=True)
 
 st.divider()
 
